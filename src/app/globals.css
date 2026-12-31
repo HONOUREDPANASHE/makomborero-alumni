@@ -1,0 +1,104 @@
+@import "tailwindcss";
+
+:root {
+  --white: #ffffff;
+  --ink: #222222;
+  --olive-deep: #435329;
+  --olive-deep-hover: #364422;
+  --olive: #a8b83d;
+  --brown: #805722;
+  --grey: #f5f5f5;
+  --muted: #5f635c;
+  --line: #e4e4e4;
+  --danger: #b42318;
+  --focus: #435329;
+}
+
+@theme inline {
+  --color-white: var(--white);
+  --color-ink: var(--ink);
+  --color-olive-deep: var(--olive-deep);
+  --color-olive-deep-hover: var(--olive-deep-hover);
+  --color-olive: var(--olive);
+  --color-brown: var(--brown);
+  --color-grey: var(--grey);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-danger: var(--danger);
+  --font-sans: var(--font-dm-sans);
+  --font-display: var(--font-barlow);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--white);
+  color: var(--ink);
+  font-family: var(--font-dm-sans), "DM Sans", sans-serif;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -3rem;
+  z-index: 50;
+  background: var(--olive-deep);
+  color: white;
+  padding: 0.6rem 1rem;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+.font-display {
+  font-family: var(--font-barlow), "Barlow Condensed", sans-serif;
+}
+
+@keyframes survey-in-right {
+  from {
+    opacity: 0;
+    transform: translateX(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes survey-in-left {
+  from {
+    opacity: 0;
+    transform: translateX(-28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.survey-enter-forward {
+  animation: survey-in-right 250ms ease;
+}
+
+.survey-enter-back {
+  animation: survey-in-left 250ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .survey-enter-forward,
+  .survey-enter-back {
+    animation: none;
+  }
+}
